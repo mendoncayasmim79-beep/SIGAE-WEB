@@ -1,120 +1,53 @@
 # SIGAE WEB
-## Sistema Inteligente de Gerenciamento de Atendimentos de Emergência
+### Sistema Inteligente de Gerenciamento de Atendimentos de Emergência
 
-### 1. Sobre o projeto
+## Sobre o projeto
 
-O SIGAE WEB é uma aplicação web desenvolvida como projeto acadêmico para a disciplina de Estrutura de Dados Avançados I.
+O SIGAE WEB é um sistema desenvolvido como projeto acadêmico para a disciplina de Estrutura de Dados Avançados I, do curso de Engenharia de Software.
 
-Seu objetivo é simular o gerenciamento de atendimentos em uma unidade de pronto atendimento, organizando o cadastro de pacientes, a classificação de risco, a fila de espera e a distribuição de consultas entre médicos clínicos.
+O objetivo é simular o gerenciamento de atendimentos em uma unidade de emergência, organizando pacientes conforme a classificação de risco e distribuindo os atendimentos entre os médicos disponíveis.
 
-O sistema utiliza estruturas de dados implementadas pela equipe para organizar as operações, respeitando as regras de prioridade e distribuição estabelecidas no projeto.
+O projeto utiliza estruturas de dados implementadas manualmente, aplicadas à organização, busca e gerenciamento das informações.
 
-**Importante:** O SIGAE WEB é uma simulação exclusivamente acadêmica, sem finalidade assistencial ou clínica.
+**Importante:** o sistema possui finalidade exclusivamente acadêmica e de demonstração. Não deve ser utilizado para decisões clínicas ou atendimentos médicos reais.
 
-### 2. Funcionalidades
+## Funcionalidades
 
-- Cadastro de pacientes com identificadores automáticos.
-- Registro de sintomas e horário de chegada.
+### Gerenciamento de pacientes
+- Cadastro de pacientes.
+- Geração automática de identificadores únicos.
+- Registro do horário de chegada.
 - Classificação e reclassificação de risco.
-- Organização da fila de espera por prioridade.
-- Cadastro e gerenciamento de médicos.
-- Controle de disponibilidade dos profissionais.
-- Distribuição automática de pacientes entre médicos disponíveis.
-- Controle de início e conclusão de atendimentos.
-- Cancelamento de operações com justificativa.
-- Desfazimento de cancelamentos.
-- Histórico de atendimentos e movimentações.
-- Pesquisa de pacientes por identificador.
-- Painel inicial com indicadores do sistema.
+- Organização dos pacientes por prioridade.
+- Consulta e acompanhamento dos atendimentos.
+- Cancelamento de pacientes com justificativa.
 
-### 3. Tecnologias utilizadas
+### Gerenciamento de médicos
+- Cadastro de médicos.
+- Geração automática de identificadores.
+- Registro de número de consultas concluídas.
+- Controle de disponibilidade.
+- Distribuição dos atendimentos conforme os critérios de prioridade e carga de trabalho.
 
-- **HTML:** estrutura das páginas.
-- **CSS:** estilização da interface.
-- **JavaScript:** implementação da lógica e das estruturas de dados.
-- **Node.js:** ambiente de execução do backend.
-- **Módulo HTTP nativo do Node.js:** criação e gerenciamento do servidor.
-- **SQLite3:** banco de dados para armazenamento persistente das informações.
+### Atendimentos
+- Chamada de pacientes.
+- Associação entre pacientes e médicos.
+- Registro do início do atendimento.
+- Finalização de atendimentos.
+- Cancelamento de atendimentos.
+- Registro das operações no histórico.
+- Consulta do histórico por identificador do paciente.
 
-### 4. Estruturas de dados
+### Painel principal
+- Total de pacientes cadastrados.
+- Pacientes aguardando atendimento.
+- Pacientes em atendimento.
+- Pacientes concluídos.
+- Pacientes cancelados.
+- Médicos disponíveis e ocupados.
 
-O projeto utiliza estruturas de dados próprias para atender às necessidades de gerenciamento:
+## Estruturas de dados utilizadas
 
-- **Tabela Hash:** busca e localização de registros por identificador.
-- **Fila comum:** organização dos registros por ordem de chegada.
-- **Fila de prioridade:** seleção de pacientes conforme classificação de risco e critérios de desempate.
-- **Heap Binário:** seleção de médicos conforme quantidade de consultas concluídas, tempo desde a última atribuição e identificador.
+O sistema utiliza estruturas de dados desenvolvidas manualmente para atender às necessidades do projeto.
 
-A implementação, as justificativas técnicas e a análise de complexidade dessas estruturas são apresentadas nos documentos complementares do projeto.
-
-### 5. Arquitetura da aplicação
-
-O sistema está organizado em frontend, backend e banco de dados.
-
-**Frontend:** responsável pela interface visual e interação com o usuário.
-
-**Backend:** responsável pelo processamento das requisições, aplicação das regras de negócio e comunicação com o banco de dados.
-
-**Banco de dados:** responsável pela persistência das informações de pacientes, médicos, atendimentos e histórico.
-
-A comunicação entre frontend e backend ocorre por meio de requisições HTTP, com utilização de respostas no formato JSON.
-
-### 6. Banco de dados
-
-O sistema utiliza SQLite3 para armazenar as informações de maneira persistente.
-
-O banco de dados está localizado em:
-
-`backend/database/sigae.db`
-
-### 7. Instalação e execução
-
-**Pré-requisitos:**
-- Node.js instalado.
-- npm disponível no terminal.
-
-**Passo 1 — Acessar a pasta do backend**
-
-Abra o terminal na pasta `backend` do projeto.
-
-**Passo 2 — Instalar as dependências**
-
-```bash
-npm install
-```
-
-**Passo 3 — Iniciar o servidor**
-
-```bash
-npm start
-```
-
-**Passo 4 — Acessar a aplicação**
-
-Abra o navegador e acesse:
-
-`http://localhost:3000`
-
-O servidor disponibiliza a interface web e as rotas da API.
-
-### 8. Rotas principais da API
-
-| Rota | Método | Finalidade |
-|---|---|---|
-| `/api/health` | GET | Verificar o funcionamento da API |
-| `/api/painel` | GET | Consultar indicadores do sistema |
-| `/api/pacientes` | GET/POST | Listar e cadastrar pacientes |
-| `/api/pacientes/:id/triagem` | POST | Realizar triagem |
-| `/api/chamadas/proximo` | POST | Realizar chamada de paciente |
-| `/api/atendimentos/:id/finalizar` | POST | Finalizar atendimento |
-| `/api/atendimentos/:id/cancelar` | POST | Cancelar atendimento |
-| `/api/operacoes/desfazer` | POST | Desfazer cancelamento |
-| `/api/medicos` | GET/POST | Listar e cadastrar médicos |
-| `/api/medicos/:id/disponibilidade` | PATCH | Alterar disponibilidade |
-| `/api/historico` | GET | Consultar histórico |
-
-### 9. Considerações finais
-
-O SIGAE WEB demonstra a aplicação prática de estruturas de dados no desenvolvimento de um sistema de gerenciamento de atendimentos.
-
-O projeto busca relacionar os conceitos estudados na disciplina com uma situação simulada, priorizando a organização dos registros, a eficiência das operações, a consistência das informações e o cumprimento das regras de negócio.
+| Estrutura | Aplic
